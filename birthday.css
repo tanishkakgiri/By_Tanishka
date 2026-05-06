@@ -1,0 +1,276 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    background: radial-gradient(circle at top, #ff4d6d, #b3002d);
+    overflow: hidden;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+/* CENTER WRAPPER */
+.center-wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+/* INTRO TEXT */
+#welcomeText {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: white;
+    transition: 1s ease;
+}
+
+/* ENVELOPE */
+#envelope {
+    width: 380px;
+    height: 260px;
+    position: relative;
+    cursor: pointer;
+
+    opacity: 0;
+    filter: drop-shadow(0 25px 35px rgba(0,0,0,0.45));
+
+    transition: transform 0.5s ease, opacity 0.8s ease;
+}
+
+/* BACK */
+.env-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fcf9e6;
+    border-radius: 14px;
+    z-index: 1;
+}
+
+/* FRONT */
+.env-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: #fcf9e6;
+
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 60%, 0 100%);
+    border-radius: 14px;
+
+    z-index: 3;
+}
+
+/* FLAP */
+.env-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    background: #f7f0c0;
+
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+
+    z-index: 4;
+    transition: transform 0.9s ease;
+}
+
+/* LETTER */
+.paper {
+    position: absolute;
+    width: 350px;
+    height:418px;
+
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, 30%) scale(0.9);
+    opacity: 0;
+
+    background: rgb(255, 255, 255);
+    border-radius: 14px;
+
+    padding: 35px;
+
+    z-index: 2;
+
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+
+    overflow-y: auto;
+
+    transition: all 0.9s ease;
+    font-size: 18px;
+
+}
+
+/* OPEN STATE */
+#envelope.open .env-flap {
+    transform: rotateX(180deg);
+}
+
+/* IMPORTANT: ONLY ONE RULE */
+#envelope.open .paper {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 1;
+    z-index: 10;
+}
+
+/* SOFTEN ENVELOPE */
+#envelope.open .env-back,
+#envelope.open .env-front,
+#envelope.open .env-flap {
+    opacity: 0.25;
+    transform: scale(0.96);
+    transition: 0.8s ease;
+}
+
+/* BUTTON */
+#nextBtn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+
+    padding: 10px 16px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+
+    display: none;
+}
+/* ---------------- PLAYLIST CARD ---------------- */
+
+/* ---------------- PLAYLIST DROPDOWN ---------------- */
+
+#playlistContainer {
+    position: fixed;
+
+    top: 20px;
+    left: 20px;
+
+    z-index: 9999;
+}
+
+/* BUTTON */
+
+#playlistBtn {
+    background: rgba(255,255,255,0.1);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    color: white;
+
+    padding: 14px 18px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(14px);
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+#playlistBtn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* MENU */
+
+#playlistMenu {
+    position: absolute;
+
+    top: 60px;
+    left: 0;
+
+    width: 260px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(14px);
+
+    overflow: hidden;
+
+    display: none;
+
+    animation: fadeDrop 0.4s ease;
+
+    z-index: 9999;
+
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* SONG */
+
+.song {
+    padding: 14px 16px;
+
+    color: white;
+
+    transition: 0.3s ease;
+
+    cursor: pointer;
+}
+
+.song:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* TITLE */
+
+.songTitle {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ARTIST */
+
+.artist {
+    font-size: 11px;
+
+    opacity: 0.6;
+
+    margin-top: 3px;
+}
+
+/* ACTIVE */
+
+.activeSong .songTitle {
+    font-weight: 600;
+}
+
+/* DROPDOWN ANIMATION */
+
+@keyframes fadeDrop {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
